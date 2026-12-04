@@ -217,6 +217,39 @@ section{padding:120px 0}
 .plists{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .plists span{font-size:.78rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);font-weight:600}
 
+/* journey / year tabs */
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line2);box-shadow:0 8px 24px -16px rgba(15,31,77,.25);margin-bottom:32px;max-width:100%;overflow-x:auto}
+.tabs button{font:inherit;font-weight:700;font-size:.95rem;padding:11px 22px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;white-space:nowrap;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 6px 18px -6px rgba(15,31,77,.5)}
+.tabs button .now{font-size:.65rem;padding:2px 7px;border-radius:999px;background:var(--grad);color:#fff;letter-spacing:.04em}
+.tabs button:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.year-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;animation:panelIn .45s cubic-bezier(.2,.7,.2,1)}
+.year-panel[hidden]{display:none}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.year-sum{padding:32px;display:flex;flex-direction:column;gap:20px;align-self:start;position:sticky;top:100px}
+.year-sum .yr{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.year-sum .yr small{display:block;font-size:.85rem;letter-spacing:.02em;font-weight:600;color:var(--dim);margin-top:8px}
+.year-sum p{color:var(--muted)}
+.year-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.year-stats div{padding:14px 10px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-align:center;font-size:.75rem;color:var(--muted);font-weight:600}
+.year-stats b{display:block;font-size:1.5rem;color:var(--ink);letter-spacing:-.03em}
+.tl{padding:32px 32px 32px 28px;list-style:none}
+.tl li{position:relative;padding:0 0 26px 30px;border-left:2px solid var(--line2)}
+.tl li:last-child{padding-bottom:0;border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--violet)}
+.tl li.ongoing::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px rgba(180,83,9,.15)}
+.tl .when{font-family:"JetBrains Mono",monospace;font-size:.75rem;color:var(--dim);font-weight:500;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tl .kind{font-family:"Plus Jakarta Sans";font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+.k-build{background:rgba(109,40,217,.1);color:var(--violet)}
+.k-content{background:rgba(219,39,119,.1);color:var(--pink)}
+.k-tool{background:rgba(8,145,178,.1);color:var(--cyan)}
+.k-research{background:rgba(5,150,105,.1);color:var(--green)}
+.k-wip{background:rgba(180,83,9,.1);color:var(--amber)}
+.tl h4{font-size:1.05rem;letter-spacing:-.02em;margin:6px 0 4px}
+.tl p{color:var(--muted);font-size:.92rem}
+.tl a.more{font-size:.85rem;font-weight:700;color:var(--violet);display:inline-block;margin-top:6px}
+
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .skill{padding:26px}
@@ -262,6 +295,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .skills{grid-template-columns:repeat(2,1fr)}
   .tools{grid-template-columns:repeat(2,1fr)}
   .flag-vis{min-height:300px}
+  .year-panel{grid-template-columns:1fr}
+  .year-sum{position:static}
+}
+@media (max-width:760px){
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1;justify-content:center;padding:11px 12px}
+  .year-sum,.tl{padding:24px}
 }
 @media (max-width:760px){
   nav{top:10px;width:calc(100% - 20px)}
@@ -300,6 +340,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
       <a href="#youtube">YouTube</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -506,6 +547,101 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<!-- JOURNEY (year-wise tabs). Academic year = July to June.
+     To add a new year: copy a <button role="tab"> and its matching <div class="year-panel">,
+     change the ids and dates, and move the "Now" label to the newest year. -->
+<section id="journey" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv">
+      <div class="tag">Journey</div>
+      <h2>Year by <span class="serif grad-text">year.</span></h2>
+      <p>What I built, wrote and learned in each academic year (July to June).</p>
+    </div>
+
+    <div class="tabs rv" role="tablist" aria-label="Academic years">
+      <button role="tab" id="tab-2025" aria-controls="year-2025" aria-selected="false" tabindex="-1">2025-2026</button>
+      <button role="tab" id="tab-2026" aria-controls="year-2026" aria-selected="true">2026-2027 <span class="now">NOW</span></button>
+    </div>
+
+    <!-- 2025-2026 -->
+    <div class="year-panel" id="year-2025" role="tabpanel" aria-labelledby="tab-2025" tabindex="0" hidden>
+      <div class="card year-sum">
+        <div class="yr grad-text">2025–26<small>July 2025 to June 2026</small></div>
+        <p>A year of growing <b>TopStudyMaterial</b> from a notes site into a platform with real study tools, plus my first business website.</p>
+        <div class="year-stats"><div><b>3</b>Student tools</div><div><b>2</b>New subjects</div><div><b>1</b>Client site</div></div>
+      </div>
+      <ol class="card tl">
+        <li>
+          <span class="when">Jul 2025 <span class="kind k-content">Content</span></span>
+          <h4>Blockchain Technology hub</h4>
+          <p>Added Blockchain notes: what blockchain is, its mathematical foundations, and diagrams of how it works internally.</p>
+          <a class="more" href="blockchain-technology.html">Open hub →</a>
+        </li>
+        <li>
+          <span class="when">Jul 2025 <span class="kind k-content">Content</span></span>
+          <h4>SPOS lab programs &amp; in-sem solutions</h4>
+          <p>Published Java programs for Pass-1/Pass-2 assemblers and macroprocessors, plus solved in-sem papers.</p>
+          <a class="more" href="system-programming-and-operating-system.html">Open hub →</a>
+        </li>
+        <li>
+          <span class="when">Jul 2025 <span class="kind k-tool">Tool</span></span>
+          <h4>Leadership Assessment</h4>
+          <p>A placement-readiness form that helps students reflect on their leadership skills.</p>
+          <a class="more" href="placement-activities/leadership/leadership.html">View →</a>
+        </li>
+        <li>
+          <span class="when">Feb 2026 <span class="kind k-build">Build</span></span>
+          <h4>TopStudyMaterial redesign &amp; Live Focus Room</h4>
+          <p>Rebuilt the site with a new subjects page, about page and blogs. Added a voice assistant and a "body doubling" focus room where students study together.</p>
+          <a class="more" href="focusroom.html">Open Focus Room →</a>
+        </li>
+        <li>
+          <span class="when">Mar 2026 <span class="kind k-tool">Automation</span></span>
+          <h4>Syllabus Scheduler</h4>
+          <p>Turns a syllabus into a day-by-day study plan and exports it to Google Calendar.</p>
+          <a class="more" href="syllabus-scheduler.html">Try it →</a>
+        </li>
+        <li>
+          <span class="when">Apr 2026 <span class="kind k-build">Build</span></span>
+          <h4>Mamta Sweets website</h4>
+          <p>A mobile-first marketing website for a Pune sweet shop.</p>
+        </li>
+      </ol>
+    </div>
+
+    <!-- 2026-2027 -->
+    <div class="year-panel" id="year-2026" role="tabpanel" aria-labelledby="tab-2026" tabindex="0">
+      <div class="card year-sum">
+        <div class="yr grad-text">2026–27<small>July 2026 to June 2027 · in progress</small></div>
+        <p>This year is about <b>automating department work</b>: tools for research tracking and certifications, and learning finance on the side.</p>
+        <div class="year-stats"><div><b>2</b>Systems</div><div><b>1</b>Portfolio</div><div><b>∞</b>Learning</div></div>
+      </div>
+      <ol class="card tl">
+        <li>
+          <span class="when">Sep 2026 <span class="kind k-research">Research</span></span>
+          <h4>PhD Research Dashboard</h4>
+          <p>One workspace for PhD guides, scholars and the department office to track research progress.</p>
+        </li>
+        <li class="ongoing">
+          <span class="when">Nov 2026 <span class="kind k-wip">In progress</span></span>
+          <h4>CSDC Certification Portal</h4>
+          <p>A full-stack portal where students record industry certifications and faculty verify them. Currently in development.</p>
+        </li>
+        <li>
+          <span class="when">Nov 2026 <span class="kind k-build">Build</span></span>
+          <h4>Personal portfolio</h4>
+          <p>Designed and built this site by hand: light theme, bento layout and year-wise journey.</p>
+        </li>
+        <li class="ongoing">
+          <span class="when">Ongoing <span class="kind k-content">Learning</span></span>
+          <h4>Learning finance</h4>
+          <p>Investing, markets and personal finance, learned the same way I learn tech: step by step.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- YOUTUBE -->
 <section id="youtube" style="padding-top:40px">
   <div class="wrap">
@@ -603,6 +739,24 @@ document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove'
   c.style.setProperty('--x', (e.clientX - r.left) + 'px');
   c.style.setProperty('--y', (e.clientY - r.top) + 'px');
 }));
+
+// year tabs (click + arrow keys)
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const selectTab = t => {
+  tabs.forEach(x => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+};
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; selectTab(n); n.focus(); }
+  });
+});
 
 // lazy YouTube
 document.getElementById('playBtn').addEventListener('click', () => {
