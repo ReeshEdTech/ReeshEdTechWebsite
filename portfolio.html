@@ -376,8 +376,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <button type="button" class="sbtn" id="profileBtn" data-owner hidden style="margin-top:14px">Edit name, contact and summary</button>
       </div>
       <div class="cta">
-        <button type="button" class="btn btn-main" data-resume="without"><i class="fas fa-file-lines" aria-hidden="true"></i> Without attachments</button>
-        <button type="button" class="btn btn-line" data-resume="with"><i class="fas fa-paperclip" aria-hidden="true"></i> With attachments</button>
+        <button type="button" class="btn btn-main" data-resume="without"><i class="fas fa-file-lines" aria-hidden="true"></i> <span id="resLabel">Without attachments</span></button>
+        <button type="button" class="btn btn-line" data-resume="with" data-owner hidden><i class="fas fa-paperclip" aria-hidden="true"></i> With attachments</button>
       </div>
     </div>
   </div>
@@ -392,6 +392,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <header><h3 id="profHead">Name, contact and summary</h3><button type="button" class="sbtn" data-close>Close</button></header>
   <div class="dlg-body" id="profBody"></div>
   <footer><button type="submit" class="sbtn pri">Save</button></footer>
+</form></dialog>
+<dialog class="dlg" id="proofDlg" aria-labelledby="proofHead"><form>
+  <header><h3 id="proofHead"></h3><button type="button" class="sbtn" data-close>Close</button></header>
+  <div class="dlg-body proof-view" id="proofBody"></div>
+  <footer><p class="hint" id="proofNote" style="margin-right:auto"></p><button type="button" class="sbtn pri" id="proofGet" hidden>Download original</button></footer>
 </form></dialog>
 <dialog class="dlg" id="resDlg" aria-labelledby="resHead"><form id="resForm">
   <header><h3 id="resHead">Download resume</h3><button type="button" class="sbtn" data-close>Close</button></header>
