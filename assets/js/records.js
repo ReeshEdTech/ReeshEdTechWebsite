@@ -21,7 +21,7 @@ const LISTS = {
 };
 const PROJECTS = [
   ['TopStudyMaterial (founder)', 'Free study platform for SPPU engineering students, with 60+ pages of notes, solved papers and study tools. topstudymaterial.com'],
-  ['SPPU CS & IT Solutions', 'YouTube channel with syllabus-aligned lectures in 13+ playlists.'],
+  ['ReeshEdTech', 'YouTube channel with syllabus-aligned lectures in 13+ playlists.'],
   ['PhD Research Dashboard', 'Workspace for guides, scholars and the department office to track research progress.']
 ];
 const PDFLIB = { src: 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js', sri: 'sha512-z8IYLHO8bTgFqj+yrPyIJnzBDf7DDhWwiEsk4sY+Oe6J2M+WQequeGS7qioI5vT6rXgVRb4K1UVQC5ER7MKzKQ==' };
