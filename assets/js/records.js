@@ -217,6 +217,8 @@ function drawForm() {
 }
 const formErr = m => { const e = $('itemErr'); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({ block: 'nearest' }); };
 
+$('itemForm').addEventListener('input', () => { form.dirty = true; });
+window.addEventListener('beforeunload', e => { if (editing && $('itemDlg').open && form?.dirty) e.preventDefault(); }); // details not saved yet
 $('itemForm').addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'fCat') { readForm(); drawForm(); }
@@ -533,6 +535,7 @@ function normal(s) {
   window.PORTFOLIO_DATA ||= { profile: { name: 'Reshma Kapadi' }, records: [], qualifications: [], experience: [] };
   state = normal(window.PORTFOLIO_DATA);
   if (isLocal) try { const s = await tx('kv', 'readonly', t => t.objectStore('kv').get('state')); if (s) state = normal(s); } catch { toast('This browser is blocking storage, so changes can’t be saved here.'); }
+  if (editing || !state.records.some(r => r.year === year)) year = 'all'; // after a refresh, show every saved entry
   render();
 })();
 })();
