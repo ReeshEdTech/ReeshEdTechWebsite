@@ -1,8 +1,23 @@
 /* Academic records, qualifications and resume builder (portfolio.html) */
-#records{padding-top:100px}
+/* keeps the year and category tabs close to the top of the home page */
+.hero{min-height:0;padding:116px 0 36px}
+#records{padding-top:36px;scroll-margin-top:0}
+#records .head{margin-bottom:24px}
+#records .head h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+#records .years:empty{display:none}
 #records [hidden],.dlg [hidden]{display:none!important}
 #records button,.dlg button{font:inherit;color:inherit;cursor:pointer}
 #records :focus-visible,.dlg :focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
+
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.3rem);margin-bottom:20px}
+.hero p.lead{margin-bottom:24px}
+.hero .pill{margin-bottom:20px}
+.hero .socials{margin-top:20px}
+.home-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:640px}
+.home-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 13px;border:1px solid var(--line2);border-radius:12px;background:rgba(139,92,246,.1);color:var(--ink);font:600 .84rem/1.2 inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.home-tabs button i{color:#c4b5fd}
+.home-tabs button:hover{border-color:#a78bfa;background:rgba(139,92,246,.25)}
+.home-tabs button:focus-visible{outline:2px solid #a78bfa;outline-offset:2px}
 
 .ed-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 18px;margin-bottom:28px;border:1px dashed rgba(34,211,238,.4);border-radius:18px;background:rgba(34,211,238,.05);font-size:.88rem;color:var(--muted)}
 .ed-bar b{color:var(--ink)}
@@ -38,7 +53,6 @@
 .empty{grid-column:1/-1;padding:44px 24px;text-align:center;color:var(--muted);border:1px dashed var(--line2);border-radius:var(--r)}
 .empty b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
 .empty .sbtn{margin-top:16px}
-.sub{margin-top:64px}
 
 .resume{margin-top:64px;padding:40px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;background:radial-gradient(ellipse at 100% 0,rgba(139,92,246,.35),transparent 60%),var(--card-solid)}
 .resume h3{font-size:clamp(1.6rem,3.5vw,2.3rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:8px}
@@ -76,6 +90,7 @@
 @media (max-width:1000px){.nav-links a{padding:8px 10px}}
 @media (max-width:760px){
   .nav-links a{padding:14px 16px}
+  .hero{padding:104px 0 28px}
   .recs{grid-template-columns:1fr}
   .resume{padding:28px 24px}
   .resume .cta{width:100%}

@@ -5,19 +5,19 @@
 'use strict';
 
 const CATS = {
-  journal:       { name: 'Paper Publication', icon: 'fa-file-lines', fields: [['authors', 'Authors'], ['venue', 'Journal name'], ['volume', 'Volume, issue, pages'], ['issn', 'ISSN'], ['indexing', 'Indexing (Scopus, SCI, UGC…)'], ['link', 'DOI or link']] },
-  conference:    { name: 'Conference Publication', icon: 'fa-users-rectangle', fields: [['authors', 'Authors'], ['venue', 'Conference name'], ['place', 'Place'], ['indexing', 'Publisher or indexing'], ['link', 'DOI or link']] },
-  patent:        { name: 'Patent', icon: 'fa-lightbulb', fields: [['authors', 'Inventors'], ['number', 'Application or patent number'], ['status', 'Status', ['Filed', 'Published', 'Granted']], ['venue', 'Patent office or country'], ['link', 'Link']] },
-  course:        { name: 'Online Courses', icon: 'fa-laptop', fields: [['venue', 'Platform (NPTEL, Coursera…)'], ['duration', 'Duration'], ['score', 'Score or grade'], ['link', 'Certificate link']] },
-  training:      { name: 'Trainings', icon: 'fa-chalkboard-user', fields: [['venue', 'Organised by'], ['area', 'Area'], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
-  fdp:           { name: 'FDP', icon: 'fa-person-chalkboard', fields: [['venue', 'Organised by'], ['sponsor', 'Sponsored by (AICTE, ATAL…)'], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
-  workshop:      { name: 'Workshops', icon: 'fa-screwdriver-wrench', fields: [['venue', 'Organised by'], ['role', 'Your role', ['Attended', 'Conducted', 'Coordinated']], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
-  achievement:   { name: 'Achievement', icon: 'fa-trophy', fields: [['venue', 'Awarded by'], ['level', 'Level', ['Institute', 'University', 'State', 'National', 'International']]] },
-  participation: { name: 'Participation', icon: 'fa-hand', fields: [['venue', 'Event or organiser'], ['role', 'Your role'], ['level', 'Level', ['Institute', 'University', 'State', 'National', 'International']]] }
+  journal:       { name: 'Paper Publication', one: 'paper publication', icon: 'fa-file-lines', fields: [['authors', 'Authors'], ['venue', 'Journal name'], ['volume', 'Volume, issue, pages'], ['issn', 'ISSN'], ['indexing', 'Indexing (Scopus, SCI, UGC…)'], ['link', 'DOI or link']] },
+  conference:    { name: 'Conference Publication', one: 'conference publication', icon: 'fa-users-rectangle', fields: [['authors', 'Authors'], ['venue', 'Conference name'], ['place', 'Place'], ['indexing', 'Publisher or indexing'], ['link', 'DOI or link']] },
+  patent:        { name: 'Patent', one: 'patent', icon: 'fa-lightbulb', fields: [['authors', 'Inventors'], ['number', 'Application or patent number'], ['status', 'Status', ['Filed', 'Published', 'Granted']], ['venue', 'Patent office or country'], ['link', 'Link']] },
+  course:        { name: 'Online Courses', one: 'online course', icon: 'fa-laptop', fields: [['venue', 'Platform (NPTEL, Coursera…)'], ['duration', 'Duration'], ['score', 'Score or grade'], ['link', 'Certificate link']] },
+  training:      { name: 'Trainings', one: 'training', icon: 'fa-chalkboard-user', fields: [['venue', 'Organised by'], ['area', 'Area'], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
+  fdp:           { name: 'FDP', one: 'FDP', icon: 'fa-person-chalkboard', fields: [['venue', 'Organised by'], ['sponsor', 'Sponsored by (AICTE, ATAL…)'], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
+  workshop:      { name: 'Workshops', one: 'workshop', icon: 'fa-screwdriver-wrench', fields: [['venue', 'Organised by'], ['role', 'Your role', ['Attended', 'Conducted', 'Coordinated']], ['duration', 'Duration'], ['mode', 'Mode', ['Online', 'Offline', 'Hybrid']]] },
+  achievement:   { name: 'Achievement', one: 'achievement', icon: 'fa-trophy', fields: [['venue', 'Awarded by'], ['level', 'Level', ['Institute', 'University', 'State', 'National', 'International']]] },
+  participation: { name: 'Participation', one: 'participation', icon: 'fa-hand', fields: [['venue', 'Event or organiser'], ['role', 'Your role'], ['level', 'Level', ['Institute', 'University', 'State', 'National', 'International']]] }
 };
 const LISTS = {
-  qualifications: { name: 'Qualification', add: 'Add qualification', titleLabel: 'Degree or exam (PhD, M.E., B.E., HSC, SSC…)', fields: [['area', 'Specialisation'], ['venue', 'College or school'], ['board', 'University or board'], ['when', 'Year of passing'], ['score', 'Percentage or CGPA'], ['status', 'Status', ['Completed', 'Pursuing']]] },
-  experience:     { name: 'Work experience', add: 'Add experience', titleLabel: 'Position', fields: [['venue', 'Organisation'], ['when', 'Period (e.g. Jul 2020 to present)'], ['area', 'Subjects or responsibilities']] }
+  qualifications: { name: 'Qualification', icon: 'fa-graduation-cap', add: 'Add qualification', titleLabel: 'Degree or exam (PhD, M.E., B.E., HSC, SSC…)', fields: [['area', 'Specialisation'], ['venue', 'College or school'], ['board', 'University or board'], ['when', 'Year of passing'], ['score', 'Percentage or CGPA'], ['status', 'Status', ['Completed', 'Pursuing']]] },
+  experience:     { name: 'Work Experience', icon: 'fa-briefcase', add: 'Add experience', titleLabel: 'Position', fields: [['venue', 'Organisation'], ['when', 'Period (e.g. Jul 2020 to present)'], ['area', 'Subjects or responsibilities']] }
 };
 const PROJECTS = [
   ['TopStudyMaterial (founder)', 'Free study platform for SPPU engineering students, with 60+ pages of notes, solved papers and study tools. topstudymaterial.com'],
@@ -94,7 +94,7 @@ function itemCard(item, list) {
   const when = list === 'records' ? dates(item) || item.year || (editing ? 'Year not added' : '') : f.when;
   const proofs = visibleProofs(item);
   return `<article class="card rec">
-    <div class="rec-meta"><span class="rec-kind"><i class="fas ${c ? c.icon : list === 'experience' ? 'fa-briefcase' : 'fa-graduation-cap'}" aria-hidden="true"></i>${esc(c ? c.name : f.status || LISTS[list].name)}</span><span>${esc(when)}</span></div>
+    <div class="rec-meta"><span class="rec-kind"><i class="fas ${c ? c.icon : LISTS[list].icon}" aria-hidden="true"></i>${esc(c ? c.name : f.status || LISTS[list].name)}</span><span>${esc(when)}</span></div>
     <h4>${esc(item.title)}</h4>
     ${detailText(item, c ? c.fields : LISTS[list].fields) ? `<p>${esc(detailText(item, c ? c.fields : LISTS[list].fields))}</p>` : ''}
     ${c && f.status ? `<p>Status: ${esc(f.status)}</p>` : ''}
@@ -116,19 +116,20 @@ function render() {
   const ys = ['all', ...years()];
   if (!ys.includes(year)) year = thisYear;
   $('years').innerHTML = ys.map(y => `<button type="button" role="tab" id="yr-${y}" aria-controls="recPanel" aria-selected="${y === year}" tabindex="${y === year ? 0 : -1}" data-year="${y}">${y === 'all' ? 'All years' : y}</button>`).join('');
+  if (LISTS[cat] && !editing && !state[cat].length) cat = 'all';
   const inYear = state.records.filter(r => year === 'all' || r.year === year);
-  $('cats').innerHTML = [['all', { name: 'All', icon: 'fa-layer-group' }], ...Object.entries(CATS)].map(([k, c]) =>
-    `<button type="button" aria-pressed="${k === cat}" data-cat="${k}"><i class="fas ${c.icon}" aria-hidden="true"></i>${c.name}<em>${inYear.filter(r => k === 'all' || r.category === k).length}</em></button>`).join('');
-  const shown = inYear.filter(r => cat === 'all' || r.category === cat).sort(byDate);
-  const what = cat === 'all' ? 'All records' : CATS[cat].name, span = year === 'all' ? 'all years' : year;
+  $('cats').innerHTML = [['all', { name: 'All', icon: 'fa-layer-group' }], ...Object.entries(LISTS).filter(([k]) => editing || state[k].length), ...Object.entries(CATS)].map(([k, c]) =>
+    `<button type="button" aria-pressed="${k === cat}" data-cat="${k}"><i class="fas ${c.icon}" aria-hidden="true"></i>${c.name}<em>${LISTS[k] ? state[k].length : inYear.filter(r => k === 'all' || r.category === k).length}</em></button>`).join('');
+  $('homeTabs').innerHTML = [...document.querySelectorAll('#cats button')].slice(1).map(b => `<button type="button" data-go="${b.dataset.cat}">${b.querySelector('i').outerHTML}${esc((CATS[b.dataset.cat] || LISTS[b.dataset.cat]).name)}</button>`).join('');
+  const own = LISTS[cat], list = own ? cat : 'records';
+  const shown = own ? state[cat] : inYear.filter(r => cat === 'all' || r.category === cat).sort(byDate);
+  const what = own ? own.name : cat === 'all' ? 'All records' : CATS[cat].name, span = own || year === 'all' ? 'all years' : year;
+  const addText = own ? own.add : cat === 'all' ? 'Add details' : 'Add ' + CATS[cat].one;
   $('recTitle').textContent = `${what}, ${span}`;
+  $('addBtn').dataset.add = list; $('addText').textContent = addText;
   $('recPanel').setAttribute('aria-labelledby', 'yr-' + year);
-  $('recList').innerHTML = shown.map(r => itemCard(r, 'records')).join('') ||
-    `<div class="empty"><b>${cat === 'all' ? 'No records' : 'Nothing under ' + CATS[cat].name} for ${span} yet</b>${editing ? 'Add the details once and they will also appear in your resume.<br><button type="button" class="sbtn pri" data-add="records">Add a record</button>' : 'Choose another year or category.'}</div>`;
-  for (const list in LISTS) {
-    $(list + 'Block').hidden = !editing && !state[list].length;
-    $(list + 'List').innerHTML = state[list].map(q => itemCard(q, list)).join('') || `<div class="empty"><b>Nothing added yet</b>${list === 'qualifications' ? 'Add each degree with its marksheet or certificate as proof.' : 'Add your current and earlier positions for the resume.'}</div>`;
-  }
+  $('recList').innerHTML = shown.map(r => itemCard(r, list)).join('') ||
+    `<div class="empty"><b>${cat === 'all' ? 'No records' : 'Nothing under ' + what} for ${span} yet</b>${editing ? 'Fill in the form once. It stays saved and also goes into your resume.<br><button type="button" class="sbtn pri" data-add="${list}">${esc(addText)}</button>' : 'Choose another year or category.'}</div>`;
 }
 
 /* ---------- add and edit form ---------- */
@@ -152,7 +153,7 @@ function readForm() {
 function drawForm() {
   const { list, item, isNew } = form, rec = list === 'records', c = CATS[item.category], defs = rec ? c.fields : LISTS[list].fields;
   const y0 = Number(thisYear.slice(0, 4)), opts = Array.from({ length: 35 }, (_, i) => yearName(y0 + 1 - i));
-  $('itemHead').textContent = `${isNew ? 'Add' : 'Edit'} ${rec ? c.name : LISTS[list].name.toLowerCase()}`;
+  $('itemHead').textContent = `${isNew ? 'Add' : 'Edit'} ${rec ? c.one : LISTS[list].name.toLowerCase()}`;
   $('itemDel').hidden = isNew;
   $('itemBody').innerHTML = `
     ${rec ? `<label class="fld wide"><span>Category</span><select name="category" id="fCat">${Object.entries(CATS).map(([k, v]) => `<option value="${k}"${k === item.category ? ' selected' : ''}>${v.name}</option>`).join('')}</select></label>` : ''}
@@ -204,7 +205,7 @@ $('itemForm').addEventListener('submit', async e => {
   const next = clone(state), old = state[list].find(x => x.id === item.id);
   if (isNew) next[list].push(item); else next[list][next[list].findIndex(x => x.id === item.id)] = item;
   const keep = new Set(item.proofs.map(p => p.id));
-  if (list === 'records') { year = item.year; cat = item.category; }
+  if (list === 'records') { year = item.year; cat = item.category; } else cat = list;
   try { await commit(next, [...files], (old?.proofs || []).filter(p => !keep.has(p.id)).map(p => p.id)); }
   catch (err) { return formErr('Could not save: ' + (err?.message || 'browser storage is full or blocked') + '.'); }
   navigator.storage?.persist?.();
@@ -454,7 +455,7 @@ async function buildResume({ attach, sections, proofs }) {
 $('records').addEventListener('click', async e => {
   const t = e.target.closest('button'); if (!t) return;
   const d = t.dataset;
-  if (d.year) { year = d.year; render(); $('yr-' + year).focus(); }
+  if (d.year) { year = d.year; if (LISTS[cat]) cat = 'all'; render(); $('yr-' + year).focus(); }
   else if (d.cat) { cat = d.cat; render(); document.querySelector(`[data-cat="${cat}"]`).focus(); }
   else if (d.add) openForm(d.add);
   else if (d.edit) openForm(d.list, d.edit);
@@ -466,10 +467,14 @@ $('records').addEventListener('click', async e => {
     else { w?.close(); toast(w ? 'This proof could not be opened.' : 'Allow pop-ups for this page to open the proof.'); }
   }
 });
+$('homeTabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  cat = b.dataset.go; render(); $('years').scrollIntoView(); document.querySelector(`[data-cat="${cat}"]`)?.focus({ preventScroll: true });
+});
 $('years').addEventListener('keydown', e => {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!step) return;
   const l = ['all', ...years()]; e.preventDefault();
-  year = l[(l.indexOf(year) + step + l.length) % l.length]; render(); $('yr-' + year).focus();
+  year = l[(l.indexOf(year) + step + l.length) % l.length]; if (LISTS[cat]) cat = 'all'; render(); $('yr-' + year).focus();
 });
 $('edToggle').addEventListener('click', () => { editing = !editing; render(); });
 document.querySelectorAll('.dlg [data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));

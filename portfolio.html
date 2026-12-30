@@ -321,10 +321,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1 class="rv d1">I teach, build<br>&amp; <span class="serif rotator" id="rot"><span>automate</span></span><br>things.</h1>
       <p class="lead rv d2">Hi, I'm <b>Reshma Kapadi</b>. I'm an educator, developer and researcher who <b>loves to automate things</b>. I founded <b>TopStudyMaterial</b>, run a YouTube channel for engineering students, and keep learning, from AI to personal finance.</p>
       <div class="cta rv d3">
-        <a href="#work" class="btn btn-main">See my work <i class="fas fa-arrow-right"></i></a>
+        <a href="#records" class="btn btn-main">My records <i class="fas fa-arrow-right"></i></a>
         <a href="https://www.youtube.com/@ReeshEdTech" target="_blank" rel="noopener" class="btn btn-line"><i class="fab fa-youtube" style="color:var(--red)"></i> Watch on YouTube</a>
         <a href="#resume" class="btn btn-line"><i class="fas fa-download" aria-hidden="true"></i> Resume</a>
       </div>
+      <div class="home-tabs" id="homeTabs" role="group" aria-label="My records by category"></div>
       <div class="socials rv d3">
         <a href="https://www.linkedin.com/in/reshma-kapadi-2588492a1/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         <a href="https://www.youtube.com/@ReeshEdTech" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
@@ -341,28 +342,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
 </header>
-
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="track">
-    <span><i class="fas fa-chalkboard-user"></i> Educator</span><span class="star">✦</span>
-    <span><i class="fas fa-code"></i> Full-Stack Developer</span><span class="star">✦</span>
-    <span><i class="fas fa-robot"></i> Automation</span><span class="star">✦</span>
-    <span><i class="fas fa-microscope"></i> Researcher</span><span class="star">✦</span>
-    <span><i class="fab fa-youtube"></i> YouTube Creator</span><span class="star">✦</span>
-    <span><i class="fas fa-brain"></i> AI &amp; ML</span><span class="star">✦</span>
-    <span><i class="fas fa-book"></i> Reader</span><span class="star">✦</span>
-    <span><i class="fas fa-chart-line"></i> Learning Finance</span><span class="star">✦</span>
-    <span><i class="fas fa-chalkboard-user"></i> Educator</span><span class="star">✦</span>
-    <span><i class="fas fa-code"></i> Full-Stack Developer</span><span class="star">✦</span>
-    <span><i class="fas fa-robot"></i> Automation</span><span class="star">✦</span>
-    <span><i class="fas fa-microscope"></i> Researcher</span><span class="star">✦</span>
-    <span><i class="fab fa-youtube"></i> YouTube Creator</span><span class="star">✦</span>
-    <span><i class="fas fa-brain"></i> AI &amp; ML</span><span class="star">✦</span>
-    <span><i class="fas fa-book"></i> Reader</span><span class="star">✦</span>
-    <span><i class="fas fa-chart-line"></i> Learning Finance</span><span class="star">✦</span>
-  </div>
-</div>
 
 <!-- ACADEMIC RECORDS: rendered by assets/js/records.js from data/portfolio-data.js -->
 <section id="records">
@@ -381,20 +360,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="tag">Academic record</div>
       <h2>My work, <span class="serif grad-text">year by year.</span></h2>
     </div>
+    <div class="empty" id="recFail" hidden><b>This preview can’t show the records</b>Open portfolio.html in Chrome to see the tabs and forms.</div>
+    <script>setTimeout(function(){var y=document.getElementById("years");if(!y.children.length)document.getElementById("recFail").hidden=false},2500)</script>
     <div class="years" id="years" role="tablist" aria-label="Academic year"></div>
     <div class="cats" id="cats" role="group" aria-label="Category"></div>
     <div id="recPanel" role="tabpanel">
-      <div class="rec-top"><h3 id="recTitle" aria-live="polite"></h3><button type="button" class="sbtn pri" data-add="records" data-owner hidden><i class="fas fa-plus" aria-hidden="true"></i>Add record</button></div>
+      <div class="rec-top"><h3 id="recTitle" aria-live="polite"></h3><button type="button" class="sbtn pri" id="addBtn" data-add="records" data-owner hidden><i class="fas fa-plus" aria-hidden="true"></i><span id="addText">Add details</span></button></div>
       <div class="recs" id="recList"></div>
-    </div>
-
-    <div class="sub" id="qualificationsBlock" hidden>
-      <div class="rec-top"><h3>Qualifications</h3><button type="button" class="sbtn pri" data-add="qualifications" data-owner hidden><i class="fas fa-plus" aria-hidden="true"></i>Add qualification</button></div>
-      <div class="recs" id="qualificationsList"></div>
-    </div>
-    <div class="sub" id="experienceBlock" hidden>
-      <div class="rec-top"><h3>Work experience</h3><button type="button" class="sbtn pri" data-add="experience" data-owner hidden><i class="fas fa-plus" aria-hidden="true"></i>Add experience</button></div>
-      <div class="recs" id="experienceList"></div>
     </div>
 
     <div class="card resume" id="resume">
@@ -426,6 +398,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="dlg-body" id="resBody"></div>
   <footer><button type="submit" class="sbtn pri" id="resGo">Download PDF</button></footer>
 </form></dialog>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span><i class="fas fa-chalkboard-user"></i> Educator</span><span class="star">✦</span>
+    <span><i class="fas fa-code"></i> Full-Stack Developer</span><span class="star">✦</span>
+    <span><i class="fas fa-robot"></i> Automation</span><span class="star">✦</span>
+    <span><i class="fas fa-microscope"></i> Researcher</span><span class="star">✦</span>
+    <span><i class="fab fa-youtube"></i> YouTube Creator</span><span class="star">✦</span>
+    <span><i class="fas fa-brain"></i> AI &amp; ML</span><span class="star">✦</span>
+    <span><i class="fas fa-book"></i> Reader</span><span class="star">✦</span>
+    <span><i class="fas fa-chart-line"></i> Learning Finance</span><span class="star">✦</span>
+    <span><i class="fas fa-chalkboard-user"></i> Educator</span><span class="star">✦</span>
+    <span><i class="fas fa-code"></i> Full-Stack Developer</span><span class="star">✦</span>
+    <span><i class="fas fa-robot"></i> Automation</span><span class="star">✦</span>
+    <span><i class="fas fa-microscope"></i> Researcher</span><span class="star">✦</span>
+    <span><i class="fab fa-youtube"></i> YouTube Creator</span><span class="star">✦</span>
+    <span><i class="fas fa-brain"></i> AI &amp; ML</span><span class="star">✦</span>
+    <span><i class="fas fa-book"></i> Reader</span><span class="star">✦</span>
+    <span><i class="fas fa-chart-line"></i> Learning Finance</span><span class="star">✦</span>
+  </div>
+</div>
 
 <!-- ABOUT / BENTO -->
 <section id="about">
